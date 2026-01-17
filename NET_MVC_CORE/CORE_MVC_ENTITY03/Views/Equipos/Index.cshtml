@@ -1,0 +1,160 @@
+﻿@model IEnumerable<CORE_MVC_ENTITY03.Models.Equipo>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Estilos{
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.6/css/dataTables.dataTables.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/3.2.6/css/buttons.dataTables.css" />
+
+    <style>
+        .btn-exportar-excel{
+            background-color:#198754 !important;
+            color:white !important
+        }
+
+        .btn-exportar-pdf {
+            background-color: #dc3545 !important;
+            color: white !important
+        }
+    </style>
+
+
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table id="categoria" class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.clave)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.categoria)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.departamento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.fecha_registro)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.descripcion)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.clave)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.categoria.nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.departamento.nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.fecha_registro)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.descripcion)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+
+@section Scripts {
+    @* <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> 
+    <script src="https://cdn.datatables.net/v/dt/dt-2.3.6/datatables.min.js" 
+integrity="sha384-18AyDs6cawP/DD9zgSqUrUeo+moSbSkFr4pe43ttGuiPDGYQitDsvTjtrDn
+VzrZg" crossorigin="anonymous"></script> 
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script> 
+    <script 
+src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script> *@ 
+ 
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+    <!-- pdfMake SIEMPRE antes de usar pdfHtml5 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+
+    <script>
+
+        pdfMake.fonts = {
+            Roboto: {
+                normal: 'Roboto-Regular.ttf',
+                bold: 'Roboto-Medium.ttf',
+                italics: 'Roboto-Italic.ttf',
+                bolditalics: 'Roboto-MediumItalic.ttf'
+            }
+        };
+    </script>
+
+    <script>
+
+        $(document).ready(function(){
+            $('#categoria').DataTable(
+                {
+                    "language": {
+                        url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-MX.json',
+                    },
+                    dom: "Bfrtip",
+                    buttons:[
+                        //excel
+                        {
+                            extend: 'excelHtml5',
+                            text: 'Exportar a Excel',
+                            filename: 'Reporte Equipos',
+                            title: 'Lista de equipos',
+                            exportOptions: {
+                                columns:[0,1,2,3,4,5]
+                            },
+                            className: 'btn-exportar-excel',
+                        },
+                        //PDF
+                        {
+                            extend: 'pdfHtml5',
+                            text: 'Exportar a PDF',
+                            filename: 'Reporte equipos',
+                            title: 'Lista de equipos',
+                            exportOptions: {
+                                columns:[0,1,2,3,4,5]
+                            },
+                            className: 'btn-exportar-pdf',
+                        },
+                    ]
+                });
+        });
+    </script>
+
+}
